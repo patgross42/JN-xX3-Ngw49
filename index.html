@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wichtelgeschenk-Rätsel</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        #timer {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .warning {
+            color: red;
+            animation: blink 1s step-start 0s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Wichtelgeschenk-Rätsel</h1>
+
+        <p class="intro">
+            Um dein Geschenk freizuschalten, löse bitte folgende Gleichung:
+        </p>
+
+        <pre class="equation">
+Finde die Zahl N, die diese Gleichung erfüllt:
+
+((N − 6) × 3 + 10) ÷ 4 = 29.5
+        </pre>
+
+        <p style="color: darkred; font-weight: bold;">
+            ⚠ Achtung: Du hast nur 3 Minuten Zeit! Andernfalls wird es sich selbst zerstören!
+        </p>
+
+        <p id="timer">⏰ Zeit: 3:00</p>
+
+        <p>Gib die gesuchte Zahl N ein:</p>
+        <input type="number" id="answer" step="0.001" placeholder="Deine Lösung..." />
+        <button onclick="checkAnswer()">Prüfen</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let totalTime = 180; // 3 Minuten
+            const timerEl = document.getElementById('timer');
+
+            const countdown = setInterval(() => {
+                if(totalTime <= 0) {
+                    clearInterval(countdown);
+                    timerEl.textContent = "⏰ Zeit abgelaufen! Nur ein Scherz – das Rätsel kann weiterhin gelöst werden.";
+                    timerEl.classList.remove("warning");
+                    return;
+                }
+                totalTime--;
+                let minutes = Math.floor(totalTime / 60);
+                let seconds = totalTime % 60;
+                timerEl.textContent = `⏰ Zeit: ${minutes}:${seconds.toString().padStart(2,'0')}`;
+
+                if(totalTime <= 30){
+                    timerEl.classList.add("warning");
+                }
+            }, 1000);
+
+            window.checkAnswer = function() {
+                const input = parseFloat(document.getElementById("answer").value.trim());
+                const result = document.getElementById("result");
+                const correct = 42; // Lösung
+
+                if (isNaN(input)) {
+                    result.textContent = "Bitte gib eine Zahl ein.";
+                    result.style.color = "red";
+                    return;
+                }
+
+                if (Math.abs(input - correct) < 0.001) {
+                    window.location.href = "gutschein.html";
+                } else {
+                    result.textContent = "Leider falsch. Versuch es erneut!";
+                    result.style.color = "red";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
